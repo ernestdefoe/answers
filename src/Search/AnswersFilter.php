@@ -9,7 +9,7 @@ use Flarum\Search\Filter\FilterInterface;
 use Flarum\Search\SearchState;
 
 /**
- * filter[answers]=question|unanswered|answered|open|solved|duplicate|bounty|mine
+ * filter[answers]=question|unanswered|answered|open|solved|duplicate|bounty|mine.
  *
  * "mine" is the unanswered-for-you feed: unanswered questions in the tags
  * the viewer follows (FoF Follow Tags), or in every Q&A tag when they follow

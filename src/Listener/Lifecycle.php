@@ -4,6 +4,7 @@ namespace ErnestDefoe\Answers\Listener;
 
 use ErnestDefoe\Answers\Accept;
 use ErnestDefoe\Answers\Access;
+use ErnestDefoe\Answers\Fail;
 use ErnestDefoe\Answers\Question;
 use ErnestDefoe\Answers\Reputation;
 use ErnestDefoe\Answers\Reviews;
@@ -12,7 +13,6 @@ use ErnestDefoe\Answers\Votes;
 use Flarum\Discussion\Discussion;
 use Flarum\Discussion\Event\Deleting as DiscussionDeleting;
 use Flarum\Discussion\Event\Started;
-use ErnestDefoe\Answers\Fail;
 use Flarum\Post\CommentPost;
 use Flarum\Post\Event\Deleted;
 use Flarum\Post\Event\Deleting;

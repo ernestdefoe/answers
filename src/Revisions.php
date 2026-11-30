@@ -30,6 +30,7 @@ class Revisions
     public function edit(CommentPost $post, string $content, User $editor, ?string $summary): void
     {
         $this->summary = $summary !== null ? mb_substr(trim($summary), 0, 200) : null;
+
         try {
             $post->revise($content, $editor);
             $post->save();

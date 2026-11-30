@@ -56,6 +56,7 @@ class Reputation
     public function transaction(callable $work): mixed
     {
         $this->pending = [];
+
         try {
             $result = $this->db->transaction(function () use ($work) {
                 $this->pending = [];
@@ -64,6 +65,7 @@ class Reputation
             }, 3);
         } catch (\Throwable $e) {
             $this->pending = null;
+
             throw $e;
         }
         $events = $this->pending;

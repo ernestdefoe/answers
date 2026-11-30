@@ -2,9 +2,9 @@
 
 namespace ErnestDefoe\Answers\Api;
 
+use Flarum\Post\Exception\FloodingException;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
-use Flarum\Post\Exception\FloodingException;
 
 /** Things one member may do so many times a minute. */
 class RateLimit

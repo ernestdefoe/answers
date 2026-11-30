@@ -4,7 +4,6 @@ namespace ErnestDefoe\Answers\Api;
 
 use ErnestDefoe\Answers\Access;
 use ErnestDefoe\Answers\Question;
-use ErnestDefoe\Answers\Settings;
 use Flarum\Discussion\Discussion;
 use Flarum\Http\RequestUtil;
 use Flarum\Http\SlugManager;

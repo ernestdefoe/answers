@@ -903,11 +903,7 @@ class AnswersTest extends TestCase
 
         // A failure while closing the first (say a passing deadlock): it stays open; the second still closes.
         $c = resolve(\Illuminate\Contracts\Container\Container::class);
-        $bounties = new class($broken, ...array_map(fn ($class) => $c->make($class), [
-            \Illuminate\Database\ConnectionInterface::class, \ErnestDefoe\Answers\Reputation::class, \ErnestDefoe\Answers\Settings::class,
-            \ErnestDefoe\Answers\Integrations::class, \Flarum\Notification\NotificationSyncer::class,
-            \Illuminate\Contracts\Events\Dispatcher::class, \Psr\Log\LoggerInterface::class,
-        ])) extends Bounties {
+        $bounties = new class($broken, ...array_map(fn ($class) => $c->make($class), [\Illuminate\Database\ConnectionInterface::class, \ErnestDefoe\Answers\Reputation::class, \ErnestDefoe\Answers\Settings::class, \ErnestDefoe\Answers\Integrations::class, \Flarum\Notification\NotificationSyncer::class, \Illuminate\Contracts\Events\Dispatcher::class, \Psr\Log\LoggerInterface::class])) extends Bounties {
             public function __construct(private int $failing, ...$deps)
             {
                 parent::__construct(...$deps);

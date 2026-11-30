@@ -3,12 +3,12 @@
 namespace ErnestDefoe\Answers\Api;
 
 use ErnestDefoe\Answers\Access;
+use ErnestDefoe\Answers\Fail;
 use ErnestDefoe\Answers\Question;
 use ErnestDefoe\Answers\Reputation;
 use ErnestDefoe\Answers\Reviews;
 use ErnestDefoe\Answers\Settings;
 use Flarum\Discussion\Discussion;
-use ErnestDefoe\Answers\Fail;
 use Flarum\Http\RequestUtil;
 use Flarum\Post\CommentPost;
 use Flarum\Post\Post;
