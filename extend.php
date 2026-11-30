@@ -193,7 +193,8 @@ return [
         ->default('ernestdefoe-answers.bounty_currency', 'both')
         ->default('ernestdefoe-answers.bounty_days', 7)
         ->default('ernestdefoe-answers.bounty_min_age_days', 2)
-        ->default('ernestdefoe-answers.gamification', true),
+        ->default('ernestdefoe-answers.gamification', true)
+        ->default('ernestdefoe-answers.stats_layout', 'vertical'),
 
     (new Extend\Conditional())
         ->whenExtensionEnabled('flarum-gdpr', fn () => [

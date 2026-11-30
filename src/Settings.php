@@ -27,6 +27,7 @@ final class Settings
         'bounty_days' => 7,
         'bounty_min_age_days' => 2,
         'gamification' => true,
+        'stats_layout' => 'vertical',
     ];
 
     /** What a bounty may be. */

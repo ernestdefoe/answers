@@ -93,6 +93,43 @@ html:not(#x-hi) .Answers-question .DiscussionListItem-info > .item-discussion-vi
   white-space: nowrap;
   color: var(--muted-color);
 }
+// Side by side (the admin's "Horizontal"): votes | answers, the views line under both. Desktop and tablet
+// lists only; phones and the narrow pane beside a discussion keep the compact stack, which is shorter there.
+// Skylight already lays every count side by side (and in its Cards and Compact views), so it keeps its own.
+@media @tablet-up {
+  html:not([data-sky]) .Answers-question--row:not(.DiscussionListPane *) {
+    .DiscussionListItem-stats {
+      width: auto;
+      display: grid;
+      grid-template-columns: auto auto;
+      align-content: start;
+    }
+    .DiscussionListItem-stats .Answers-stat--views {
+      grid-column: ~"1 / -1";
+    }
+    // One width for both boxes, so the columns line up row to row.
+    .DiscussionListItem-stats .Answers-stat {
+      min-width: 58px;
+    }
+    // flarum/tags pins the tags 80px from the row's edge, room for one 40px count: clear the two boxes (58 + 4 + 58).
+    .DiscussionListItem-info > .item-tags {
+      right: 152px;
+    }
+  }
+}
+// Skylight shows fof/discussion-views' count as its own stat: drop Answers' copy, and on wide lists clear
+// flarum/tags' pinned tags of the wider row of counts (votes 52 + 12 + answers 57, + 12 + its views 70).
+.DiscussionListItem-stats:has(> .Skylight-views) > .Answers-stat--views {
+  display: none;
+}
+@media @tablet-up {
+  html[data-sky]:not(#x-hi) .Answers-question .DiscussionListItem-info > .item-tags {
+    right: 139px;
+  }
+  html[data-sky]:not(#x-hi) .Answers-question:has(.Skylight-views) .DiscussionListItem-info > .item-tags {
+    right: 222px;
+  }
+}
 @media @phone {
   .DiscussionListItem-stats .Answers-stat--votes {
     display: none;

@@ -267,7 +267,8 @@ app.initializers.add('ernestdefoe/answers', () => {
   });
 
   hook(DiscussionListItem.prototype, 'elementAttrs', function (this: DiscussionListItem, attrs: any) {
-    if (isQuestion(this.attrs.discussion)) attrs.className = classList(attrs.className, 'Answers-question');
+    if (isQuestion(this.attrs.discussion))
+      attrs.className = classList(attrs.className, 'Answers-question', app.forum.attribute('answersStatsRow') && 'Answers-question--row');
   });
 
   // A question's page: the answers thread instead of the chronological stream.

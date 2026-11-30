@@ -111,6 +111,17 @@ export default [
         help: t('settings.gamification_help'),
       }),
       140
+    )
+    .setting(
+      () => ({
+        setting: 'ernestdefoe-answers.stats_layout',
+        type: 'select',
+        options: { vertical: t('settings.stats_vertical'), horizontal: t('settings.stats_horizontal') },
+        default: 'vertical',
+        label: t('settings.stats_layout'),
+        help: t('settings.stats_layout_help'),
+      }),
+      135
     ),
   number('edit_reputation', 'edit_reputation', 0, 1000000, 130),
   number('review_reputation', 'review_reputation', 0, 1000000, 129),

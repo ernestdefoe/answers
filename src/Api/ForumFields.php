@@ -45,6 +45,8 @@ class ForumFields
                     'moneyName' => $this->integrations->money() ? (string) $this->raw->get('antoinefr-money.moneyname', '[money]') : null,
                 ]),
             Schema\Integer::make('answersCommentLength')->get(fn () => $this->settings->int('comment_length')),
+            // The discussion list's question stats: votes and answers stacked (default) or side by side.
+            Schema\Boolean::make('answersStatsRow')->get(fn () => $this->settings->string('stats_layout') === 'horizontal'),
             // Admins only, and only while Best Answer is enabled: the column check is a schema query.
             Schema\Boolean::make('answersBestAnswerImport')
                 ->visible(fn ($forum, Context $context) => $context->getActor()->isAdmin() && $this->integrations->bestAnswer())
