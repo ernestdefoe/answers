@@ -25,7 +25,8 @@ class Votes
         private readonly Settings $settings,
         private readonly Integrations $integrations,
         private readonly Reviews $reviews,
-        private readonly Container $container
+        private readonly Container $container,
+        private readonly Fail $fail
     ) {
     }
 
@@ -37,10 +38,10 @@ class Votes
         $isQuestion = $post->id === $discussion->first_post_id;
 
         if ($value < -1 || $value > 1 || ($isComment && $value < 0)) {
-            throw Fail::on('value', 'invalid');
+            throw $this->fail->on('value', 'invalid');
         }
         if ($isComment && ! Question::commentsOn($discussion)) {
-            throw Fail::on('value', 'comments_off');
+            throw $this->fail->on('value', 'comments_off');
         }
 
         // One transaction, locks taken in the order every writer here uses (discussion → post → reputation rows

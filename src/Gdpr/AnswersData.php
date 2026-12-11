@@ -3,7 +3,6 @@
 namespace ErnestDefoe\Answers\Gdpr;
 
 use Flarum\Gdpr\Data\Type;
-use Illuminate\Database\ConnectionInterface;
 
 /**
  * A member's votes and reputation in a data export. On erasure the user's
@@ -29,7 +28,9 @@ class AnswersData extends Type
 
     public function export(): ?array
     {
-        $db = resolve(ConnectionInterface::class);
+        // flarum/gdpr builds each Type with `new` and fixed arguments, so the
+        // connection comes from the user model rather than the constructor.
+        $db = $this->user->getConnection();
 
         return [
             ['answers/votes.json' => $this->encodeForExport($db->table('answers_votes')->where('user_id', $this->user->id)->orderBy('id')->get(['post_id', 'value', 'created_at'])->all())],

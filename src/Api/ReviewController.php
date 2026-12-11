@@ -35,7 +35,8 @@ class ReviewController implements RequestHandlerInterface
         private readonly Access $access,
         private readonly Reviews $reviews,
         private readonly Reputation $reputation,
-        private readonly Settings $settings
+        private readonly Settings $settings,
+        private readonly Fail $fail
     ) {
     }
 
@@ -138,7 +139,7 @@ class ReviewController implements RequestHandlerInterface
         $body = Input::body($request);
         $verdict = (string) ($body['verdict'] ?? '');
         if (! in_array($verdict, Reviews::VERDICTS[$item->type], true)) {
-            throw Fail::on('verdict', 'invalid');
+            throw $this->fail->on('verdict', 'invalid');
         }
         $content = isset($body['content']) ? Input::text($body['content'], 63000) : null;
         if ($content !== null && ($content === '' || ! $this->access->canEditOthers($actor, $post->discussion))) {

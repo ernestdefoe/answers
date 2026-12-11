@@ -41,7 +41,8 @@ class ActionController implements RequestHandlerInterface
         private readonly Revisions $revisions,
         private readonly Settings $settings,
         private readonly RateLimit $limits,
-        private readonly ConnectionInterface $db
+        private readonly ConnectionInterface $db,
+        private readonly Fail $fail
     ) {
     }
 
@@ -93,7 +94,7 @@ class ActionController implements RequestHandlerInterface
             }
             $post->setRelation('discussion', $discussion);
             if (! Question::isAnswer($post) || $post->hidden_at !== null) {
-                throw Fail::on('postId', 'not_an_answer');
+                throw $this->fail->on('postId', 'not_an_answer');
             }
         }
 
@@ -107,7 +108,7 @@ class ActionController implements RequestHandlerInterface
         $actor = RequestUtil::getActor($request);
         $discussion = Input::question($request, $actor);
         if ($refusal = $this->access->bountyRefusal($actor, $discussion)) {
-            throw $refusal === 'permission' ? new PermissionDeniedException() : Fail::on('bounty', $refusal);
+            throw $refusal === 'permission' ? new PermissionDeniedException() : $this->fail->on('bounty', $refusal);
         }
         $body = Input::body($request);
         $reason = in_array($body['reason'] ?? '', ['attention', 'current', 'reward'], true) ? $body['reason'] : 'attention';
@@ -129,7 +130,7 @@ class ActionController implements RequestHandlerInterface
 
         $original = Discussion::query()->whereVisibleTo($actor)->find((int) (Input::body($request)['duplicateOf'] ?? 0));
         if (! $original) {
-            throw Fail::on('duplicateOf', 'not_found');
+            throw $this->fail->on('duplicateOf', 'not_found');
         }
 
         $votes = $this->duplicates->vote($discussion, $original, $actor, $moderator);
@@ -161,11 +162,11 @@ class ActionController implements RequestHandlerInterface
         $body = Input::body($request);
         $content = Input::text($body['content'] ?? '', 63000);
         if ($content === '' || $content === trim((string) $post->content)) {
-            throw Fail::on('content', 'unchanged');
+            throw $this->fail->on('content', 'unchanged');
         }
         $id = $this->reviews->open('suggested_edit', $post, $actor->id, $content, Input::text($body['summary'] ?? '', 200) ?: null);
         if (! $id) {
-            throw Fail::on('content', 'already_suggested');
+            throw $this->fail->on('content', 'already_suggested');
         }
 
         return new JsonResponse(['id' => $id], 201);

@@ -20,7 +20,8 @@ class Duplicates
         private readonly ConnectionInterface $db,
         private readonly Settings $settings,
         private readonly Question $questions,
-        private readonly Dispatcher $events
+        private readonly Dispatcher $events,
+        private readonly Fail $fail
     ) {
     }
 
@@ -60,7 +61,7 @@ class Duplicates
         $seen = [$discussion->id => true];
         while (true) {
             if (isset($seen[$original->id])) {
-                throw Fail::on('duplicateOf', 'invalid');
+                throw $this->fail->on('duplicateOf', 'invalid');
             }
             $seen[$original->id] = true;
             if (! $original->answers_duplicate_of_id) {
@@ -76,7 +77,7 @@ class Duplicates
         $asker = $discussion->user;
         $visible = fn (?User $user) => $user === null || Discussion::query()->whereVisibleTo($user)->whereKey($original->id)->exists();
         if (! Question::is($original) || ! $visible($actor) || ! $visible($asker)) {
-            throw Fail::on('duplicateOf', 'invalid');
+            throw $this->fail->on('duplicateOf', 'invalid');
         }
 
         return $original;

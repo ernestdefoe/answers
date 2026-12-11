@@ -40,7 +40,6 @@ use Flarum\Api\Sort\SortColumn;
 use Flarum\Discussion\Discussion;
 use Flarum\Discussion\Search\DiscussionSearcher;
 use Flarum\Extend;
-use Flarum\Gdpr\Extend\UserData;
 use Flarum\Post\Event\Revised;
 use Flarum\Post\Filter\PostSearcher;
 use Flarum\Post\Post;
@@ -198,7 +197,7 @@ return [
 
     (new Extend\Conditional())
         ->whenExtensionEnabled('flarum-gdpr', fn () => [
-            (new UserData())->addType(AnswersData::class),
+            (new \Flarum\Gdpr\Extend\UserData())->addType(AnswersData::class),
         ])
         ->whenExtensionEnabled('fof-split', fn () => [
             (new Extend\Event())->listen('FoF\Split\Events\DiscussionWasSplit', [Integration\Split::class, 'handle']),

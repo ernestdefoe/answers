@@ -43,7 +43,8 @@ class Lifecycle
         private readonly Votes $votes,
         private readonly Settings $settings,
         private readonly ConnectionInterface $db,
-        private readonly Dispatcher $events
+        private readonly Dispatcher $events,
+        private readonly Fail $fail
     ) {
     }
 
@@ -77,7 +78,7 @@ class Lifecycle
 
         if ($parentId === null) {
             if ($discussion->answers_duplicate_of_id && $discussion->first_post_id) {
-                throw Fail::on('content', Question::commentsOn($discussion) ? 'closed_as_duplicate' : 'closed_as_duplicate_no_comments');
+                throw $this->fail->on('content', Question::commentsOn($discussion) ? 'closed_as_duplicate' : 'closed_as_duplicate_no_comments');
             }
 
             return;
@@ -85,18 +86,18 @@ class Lifecycle
 
         // Switched off in the tag: existing comments stay in the database (hidden), new ones are refused.
         if (! Question::commentsOn($discussion)) {
-            throw Fail::on('answersParentId', 'comments_off');
+            throw $this->fail->on('answersParentId', 'comments_off');
         }
 
         $parent = Post::query()->find($parentId);
         if (! $parent || $parent->discussion_id !== $discussion->id || $parent->answers_parent_id !== null
             || $parent->type !== 'comment' || $parent->hidden_at !== null || ! $parent->isVisibleTo($event->actor)) {
-            throw Fail::on('answersParentId', 'invalid');
+            throw $this->fail->on('answersParentId', 'invalid');
         }
 
         $source = (string) Arr::get($event->data, 'attributes.content', '');
         if (mb_strlen(trim($source)) > $this->settings->int('comment_length')) {
-            throw Fail::on('content', 'comment_too_long');
+            throw $this->fail->on('content', 'comment_too_long');
         }
     }
 

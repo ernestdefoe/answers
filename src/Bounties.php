@@ -31,7 +31,8 @@ class Bounties
         private readonly Integrations $integrations,
         private readonly NotificationSyncer $notifications,
         private readonly Dispatcher $events,
-        private readonly LoggerInterface $log
+        private readonly LoggerInterface $log,
+        private readonly Fail $fail
     ) {
     }
 
@@ -59,10 +60,10 @@ class Bounties
     public function start(Discussion $discussion, User $actor, int $amount, string $currency, string $reason): int
     {
         if (! in_array($amount, Settings::BOUNTY_AMOUNTS, true)) {
-            throw Fail::on('amount', 'invalid');
+            throw $this->fail->on('amount', 'invalid');
         }
         if (! in_array($currency, $this->currencies(), true)) {
-            throw Fail::on('currency', 'invalid');
+            throw $this->fail->on('currency', 'invalid');
         }
         $tagId = $this->tagFor($discussion);
 
@@ -72,18 +73,18 @@ class Bounties
             $claimed = $this->db->table('discussions')->where('id', $discussion->id)->where('answers_bounty', 0)
                 ->update(['answers_bounty' => $amount, 'answers_bounty_ends_at' => $ends]);
             if (! $claimed) {
-                throw Fail::on('bounty', 'bounty_running');
+                throw $this->fail->on('bounty', 'bounty_running');
             }
 
             if ($currency === 'money') {
                 $paid = $this->db->table('users')->where('id', $actor->id)->where('money', '>=', $amount)->decrement('money', $amount);
                 if (! $paid) {
-                    throw Fail::on('amount', 'not_enough');
+                    throw $this->fail->on('amount', 'not_enough');
                 }
                 $this->moneyChanged($actor->id);
             } else {
                 if (! $tagId || ! $this->reputation->spend($actor->id, $tagId, $amount, 'bounty_offered', $discussion->id)) {
-                    throw Fail::on('amount', 'not_enough');
+                    throw $this->fail->on('amount', 'not_enough');
                 }
                 $this->reputation->forgetMemo($actor);
             }
