@@ -22,7 +22,7 @@
   font-weight: 700;
   line-height: 1.6;
   vertical-align: 1px;
-  margin-right: 6px;
+  margin-inline-end: 6px;
   background: var(--control-bg);
   color: var(--control-color);
 }
@@ -83,7 +83,7 @@ html:not(#x-hi) .Answers-question .DiscussionListItem-info > .item-discussion-vi
   display: none;
 }
 .Answers-question .DiscussionListItem-main {
-  margin-right: 0;
+  margin-inline-end: 0;
 }
 .DiscussionListItem-stats .Answers-stat--views {
   display: block;
@@ -113,7 +113,7 @@ html:not(#x-hi) .Answers-question .DiscussionListItem-info > .item-discussion-vi
     }
     // flarum/tags pins the tags 80px from the row's edge, room for one 40px count: clear the two boxes (58 + 4 + 58).
     .DiscussionListItem-info > .item-tags {
-      right: 152px;
+      inset-inline-end: 152px;
     }
   }
 }
@@ -124,10 +124,10 @@ html:not(#x-hi) .Answers-question .DiscussionListItem-info > .item-discussion-vi
 }
 @media @tablet-up {
   html[data-sky]:not(#x-hi) .Answers-question .DiscussionListItem-info > .item-tags {
-    right: 139px;
+    inset-inline-end: 139px;
   }
   html[data-sky]:not(#x-hi) .Answers-question:has(.Skylight-views) .DiscussionListItem-info > .item-tags {
-    right: 222px;
+    inset-inline-end: 222px;
   }
 }
 @media @phone {
@@ -187,7 +187,7 @@ html:not(#x-hi) .Answers-helper {
 }
 .Answers-helperRank {
   width: 14px;
-  text-align: right;
+  text-align: end;
   font-size: 12px;
   color: var(--muted-color);
   flex: none;
@@ -230,7 +230,8 @@ html:not(#x-hi) .Answers-helper {
   html:not(#x-hi) .Answers-helpers--strip .Answers-helper {
     background: var(--body-bg);
     border-radius: 999px;
-    padding: 3px 10px 3px 3px;
+    padding-block: 3px;
+    padding-inline: 3px 10px;
   }
   .Answers-helpers--strip .Answers-helperRank {
     display: none;
@@ -243,7 +244,7 @@ html:not(#x-hi) .Answers-helper {
 // ---------- header + nav ----------
 .Answers-reviewNav[data-count]::after {
   content: attr(data-count);
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 0 6px;
   border-radius: 9px;
   font-size: 11.5px;
@@ -252,7 +253,7 @@ html:not(#x-hi) .Answers-helper {
   color: var(--control-color);
 }
 .Answers-headerReview .Answers-headerCount {
-  margin-left: 4px;
+  margin-inline-start: 4px;
   font-weight: 700;
 }
 
@@ -280,9 +281,15 @@ html:not(#x-hi) .Answers-helper {
   border-bottom: 0;
   margin-bottom: 4px;
   background: linear-gradient(90deg, color-mix(in srgb, #24a36b 12%, var(--body-bg)), var(--body-bg) 70%);
+  &:dir(rtl) {
+    background: linear-gradient(270deg, color-mix(in srgb, #24a36b 12%, var(--body-bg)), var(--body-bg) 70%);
+  }
 }
 .AnswersPost.is-highlighted {
   box-shadow: inset 3px 0 0 var(--primary-color);
+  &:dir(rtl) {
+    box-shadow: inset -3px 0 0 var(--primary-color);
+  }
 }
 
 .Answers-vote {
@@ -395,7 +402,8 @@ html:not(#x-hi) .Answers-helper {
 
 // Comments
 .Answers-comments {
-  margin: 0 0 8px var(--avatar-column-width, 64px);
+  margin-block: 0 8px;
+  margin-inline: var(--avatar-column-width, 64px) 0;
   border-top: 1px solid var(--control-bg);
   &.is-empty {
     border-top: 0;
@@ -459,13 +467,14 @@ html:not(#x-hi) .Answers-commentTime {
   color: var(--muted-color);
 }
 .Answers-commentDelete {
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }
 .Answers-commentsFoot {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
-  padding: 7px 0 0 42px;
+  padding-block: 7px 0;
+  padding-inline: 42px 0;
 }
 .Answers-comments.is-empty .Answers-commentsFoot {
   padding-top: 0;
@@ -483,7 +492,8 @@ html:not(#x-hi) .Answers-commentTime {
   }
 }
 .Answers-commentForm {
-  padding: 8px 0 4px 42px;
+  padding-block: 8px 4px;
+  padding-inline: 42px 0;
   textarea {
     width: 100%;
     resize: vertical;
@@ -543,7 +553,7 @@ html:not(#x-hi) .Answers-commentTime {
   }
   ul {
     margin: 4px 0 0;
-    padding-left: 18px;
+    padding-inline-start: 18px;
   }
 }
 html:not(#x-hi) .Answers-notice a {
@@ -584,7 +594,7 @@ html:not(#x-hi) .Answers-notice a {
   padding: 0;
   border: 0;
   background: none;
-  text-align: left;
+  text-align: start;
   cursor: text;
   color: var(--muted-color);
   .Avatar {
@@ -625,11 +635,11 @@ html:not(#x-hi) .Answers-notice a {
     font-size: 16px;
   }
   .Answers-comments {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
   .Answers-commentsFoot,
   .Answers-commentForm {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
   .Answers-commentVote {
     width: 26px;
@@ -641,7 +651,7 @@ html:not(#x-hi) .Answers-notice a {
   display: block;
   flex-basis: 100%;
   width: 100%;
-  margin-right: 0;
+  margin-inline-end: 0;
 }
 .Answers-similar.is-empty {
   display: none;
@@ -688,7 +698,7 @@ html:not(#x-hi) .Answers-similar li a {
     color: var(--text-color);
   }
   .Answers-linkButton {
-    margin-left: auto;
+    margin-inline-start: auto;
     font-size: 12.5px;
   }
 }
@@ -730,7 +740,7 @@ html:not(#x-hi) .Answers-similar li a {
 .Answers-bountyModal legend {
   border: 0;
   padding: 0;
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 .Answers-bountyModal fieldset {
   margin: 0 0 18px;
@@ -757,7 +767,7 @@ html:not(#x-hi) .Answers-similar li a {
   font-size: 13px;
   color: var(--text-color);
   .Button {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 .Answers-revisionNumber {
@@ -799,7 +809,7 @@ html:not(#x-hi) .Answers-similar li a {
 }
 .Answers-closeResult {
   width: 100%;
-  text-align: left;
+  text-align: start;
   border: 1px solid transparent;
   border-radius: 6px;
   background: none;
@@ -850,7 +860,7 @@ html:not(#x-hi) .Answers-similar li a {
 }
 .Answers-tabCount {
   display: inline-block;
-  margin-left: 4px;
+  margin-inline-start: 4px;
   padding: 0 6px;
   border-radius: 9px;
   font-size: 11.5px;
@@ -946,7 +956,7 @@ html:not(#x-hi) .Answers-repCard {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  margin-right: 6px;
+  margin-inline-end: 6px;
   background: var(--tag-color);
 }
 .Answers-profileTitle {
@@ -971,7 +981,7 @@ html:not(#x-hi) .Answers-repCard {
 .Answers-repPoints {
   width: 52px;
   flex: none;
-  text-align: right;
+  text-align: end;
   font-weight: 800;
   &.is-up {
     color: color-mix(in srgb, #24a36b 85%, var(--text-color));
